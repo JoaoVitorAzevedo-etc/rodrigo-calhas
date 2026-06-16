@@ -9,21 +9,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #5e7ce2;
-      --primary-dark: #051b2e;
-      --primary-light: #7d95f5;
-      --accent: #037971;
-      --accent-light: #3bb5a5;
-      --bg: #eef2ff;
-      --card: #ffffff;
-      --text: #051b2e;
-      --text-muted: #4b5563;
-      --border: #d7e2ff;
-      --success: #16a34a;
-      --danger: #dc2626;
-      --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
-      --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
-    }
+  --primary: #0F172A;
+  --primary-dark: #020617;
+  --primary-light: #334155;
+
+  --accent: #F97316;
+  --accent-light: #FB923C;
+
+  --bg: #F8FAFC;
+  --card: #f7f7f7;
+
+  --text: #0F172A;
+  --text-muted: #64748B;
+
+  --border: #E2E8F0;
+
+  --success: #22C55E;
+  --danger: #DC2626;
+}
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -119,7 +122,7 @@
       letter-spacing: -0.03em;
       margin-bottom: 1rem;
       line-height: 1.1;
-      color: #051b2e;
+      color: white;
     }
 
     .hero p {
@@ -357,7 +360,7 @@
 
     .contact-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 
-    .btn-whatsapp { background: var(--accent); color: white; }
+    .btn-whatsapp { background: #25D366; color: white; }
     .btn-phone { background: var(--primary-dark); color: white; }
 
     /* Footer */
@@ -463,6 +466,32 @@
       animation: spinSlow 60s linear infinite;
     }
 
+    /* Section background shapes to reduce white highlight */
+    .with-shapes::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(125,149,245,0.12) 0 240px, transparent 241px),
+        radial-gradient(circle at 85% 70%, rgba(3,121,113,0.10) 0 320px, transparent 321px),
+        linear-gradient(180deg, rgba(238,242,255,0.02), rgba(238,242,255,0.00));
+      background-repeat: no-repeat;
+      background-size: cover;
+      mix-blend-mode: normal;
+    }
+
+    /* Slight overlay to warm the section and avoid stark white */
+    .with-shapes::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(5,27,46,0.00));
+      pointer-events: none;
+      z-index: 0;
+    }
+
     /* Scroll reveal animations */
     .reveal {
       opacity: 0;
@@ -557,7 +586,7 @@
     </div>
   </section>
 
-  <section id="localizacao" style="background: white;">
+  <section id="localizacao" class="with-shapes">
     <span class="shape shape-lg shape-primary float-1" style="top:-150px; right:-150px; opacity:0.2;"></span>
     <span class="ring" style="width:240px; height:240px; bottom:-80px; left:5%;"></span>
     <div class="container">
@@ -605,7 +634,7 @@
     </div>
   </section>
 
-  <section id="contato" style="background: white;">
+  <section id="contato" class="with-shapes">
     <span class="shape shape-lg shape-primary float-2" style="bottom:-180px; left:-120px; opacity:0.25;"></span>
     <span class="shape shape-sm shape-accent float-1" style="top:10%; right:10%;"></span>
     <div class="container">
